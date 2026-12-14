@@ -19,7 +19,7 @@ html{-webkit-text-size-adjust:100%;background:#020a06}
 body{overscroll-behavior-y:contain}
 html,body{width:100%;overflow-x:clip}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+body{background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 img.ic{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
@@ -47,7 +47,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(6,20,13,.88);backdrop-fi
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:14px;transition:.2s}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#03210f;font-weight:600}
-main{max-width:480px;margin:auto;padding:4px 16px 40px}
+main{flex:1;width:100%;max-width:480px;margin:0 auto;padding:4px 16px 24px}
 h2{font-size:19px;font-weight:700;margin:26px 0 12px}
 
 /* featured */
@@ -93,7 +93,7 @@ h2{font-size:19px;font-weight:700;margin:26px 0 12px}
 .rate button{font-size:30px;color:var(--line);transition:.15s}.rate button.on{color:var(--acc)}
 .toast{position:fixed;bottom:24px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--surf2);border:1px solid var(--line);padding:11px 20px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
-footer{text-align:center;color:var(--mut);font-size:11.5px;padding:30px 16px 36px;opacity:.75}
+footer{text-align:center;color:var(--mut);font-size:11.5px;margin-top:auto;padding:18px 16px 22px;opacity:.75}
 
 #adm{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
 #adm.on{display:flex}
@@ -123,6 +123,11 @@ footer{text-align:center;color:var(--mut);font-size:11.5px;padding:30px 16px 36p
 .lnk{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;margin:8px 0;direction:ltr}
 .lnk code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--acc)}
 .lnk button{padding:6px 14px;font-size:13px}
+#game{position:fixed;inset:0;z-index:70;background:#000;display:none;flex-direction:column}
+#game.on{display:flex}
+.gh{display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+.gh b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gf{flex:1;width:100%;border:0;background:#000}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -148,6 +153,7 @@ footer{text-align:center;color:var(--mut);font-size:11.5px;padding:30px 16px 36p
 <div id="veil"></div>
 <div id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast"></div>
+<div id="game"><div class="gh"><button class="x" id="gx" aria-label="إغلاق">✕</button><b id="gt"></b><button class="get" id="gn">فتح</button></div><iframe id="gf" allow="fullscreen; gamepad; autoplay; accelerometer" title="game"></iframe></div>
 <div id="adm" role="dialog" aria-label="لوحة الإدارة"><div class="ah"><img src="data:image/webp;base64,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" alt="" width="34" height="34" style="border-radius:9px"><b>لوحة إدارة المتجر</b><button class="x" id="admX" aria-label="إغلاق">✕</button></div>
 <div id="admTabs"><button data-t="apps">التطبيقات</button><button data-t="store">المتجر</button><button data-t="gh">الحساب والروابط</button></div><div id="admMsg"></div><div id="admBody"></div></div>
 
@@ -173,7 +179,7 @@ async function sb(path,o={}){
   const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
   if(!r.ok)throw new Error((j&&(j.message||j.msg||j.error_description||j.error))||r.status);return j}
 let DEMO=false,STORE={name:'249Apps',credit:'Nilova Studios Sudan'};
-const fromRow=r=>({id:r.id,name:r.name,desc:r.description||'',cat:r.category,version:r.version||'',size:r.size||'',icon:r.icon_url,apk:r.apk_url,rating:+r.rating||0,ratings:r.ratings||0,downloads:r.downloads||0});
+const fromRow=r=>({id:r.id,kind:r.kind||'android',name:r.name,desc:r.description||'',cat:r.category,version:r.version||'',size:r.size||'',icon:r.icon_url,apk:r.apk_url,rating:+r.rating||0,ratings:r.ratings||0,downloads:r.downloads||0});
 async function loadApps(){
   try{const [a,s]=await Promise.all([sb('/rest/v1/apps249?select=*&order=created_at.desc'),sb('/rest/v1/settings249?select=*&id=eq.1')]);
     if(s&&s[0])STORE={name:s[0].name,credit:s[0].credit};DEMO=false;return a.map(fromRow)}
@@ -191,22 +197,22 @@ function render(){
   $('#featWrap').hidden=!!term||cat!=='الكل';
   $('#listTitle').textContent=term?'نتائج البحث':cat==='الكل'?'أحدث التطبيقات والألعاب':cat;
   $('#feat').innerHTML=[...APPS].sort((a,b)=>b.downloads-a.downloads).slice(0,5).map(a=>`<button class="fc" data-id="${a.id}"><span class="ic">${icon(a)}</span><b>${a.name}</b><span>★ ${ar(a.rating)} · ${short(a.downloads)} تحميل</span></button>`).join('');
-  $('#list').innerHTML=f.length?f.map(a=>`<button class="row" data-id="${a.id}">${icon(a)}<span class="meta"><b>${a.name}</b><small>${a.cat}</small><span class="stat"><span class="star">${a.rating?"★ "+ar(a.rating):"جديد"}</span><span>${short(a.downloads)} تحميل</span><span>${a.size}</span></span></span><span class="get">تثبيت</span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">ما لقينا نتائج. جرّب كلمة أخرى أو تصنيفاً مختلفاً.</div>';
+  $('#list').innerHTML=f.length?f.map(a=>`<button class="row" data-id="${a.id}">${icon(a)}<span class="meta"><b>${a.name}</b><small>${a.cat}</small><span class="stat"><span class="star">${a.rating?"★ "+ar(a.rating):"جديد"}</span><span>${short(a.downloads)} تحميل</span>${a.size?`<span>${a.size}</span>`:''}</span></span><span class="get">${a.kind==='android'?'تثبيت':'العب'}</span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">ما لقينا نتائج. جرّب كلمة أخرى أو تصنيفاً مختلفاً.</div>';
 }
 
 function open(id){
   const a=APPS.find(x=>x.id==id),m=mine()[id]||0;
   $('#sheet').innerHTML=`<div class="grab"></div>
   <div class="hd">${icon(a)}<div><h3>${a.name}</h3><small>${a.cat}</small></div></div>
-  <div class="facts"><div><b>★ ${ar(a.rating)}</b><span>${ar(a.ratings)} تقييم</span></div><div><b>${short(a.downloads)}+</b><span>تحميل</span></div><div><b>${a.size}</b><span>الحجم</span></div><div><b>${a.version}</b><span>الإصدار</span></div></div>
-  <button class="install" id="inst">تثبيت</button>
+  <div class="facts"><div><b>★ ${ar(a.rating)}</b><span>${ar(a.ratings)} تقييم</span></div><div><b>${short(a.downloads)}+</b><span>تحميل</span></div><div><b>${a.kind==='android'?(a.size||'—'):'ويب'}</b><span>${a.kind==='android'?'الحجم':'النوع'}</span></div><div><b>${a.version}</b><span>الإصدار</span></div></div>
+  <button class="install" id="inst">${a.kind==='android'?'تثبيت':'العب الآن'}</button>
   <h4>عن التطبيق</h4><p>${a.desc}</p>
   <h4>قيّم التطبيق</h4><div class="rate" id="rate">${[1,2,3,4,5].map(i=>`<button data-s="${i}" class="${i<=m?'on':''}" aria-label="${i} نجوم">★</button>`).join('')}</div>`;
   $('#veil').classList.add('on');$('#sheet').classList.add('on');
   $('#inst').onclick=()=>{
     if(!a.apk)return toast('رابط التحميل غير متوفر بعد');
     a.downloads++;render();sb('/rest/v1/rpc/inc_download249',{m:'POST',body:{p_id:a.id}}).catch(()=>{});
-    location.href=a.apk};
+    a.kind==='android'?location.href=a.apk:playGame(a)};
   $('#rate').onclick=async e=>{const s=+e.target.dataset.s;if(!s||DEMO)return;
     try{const j=await sb('/rest/v1/rpc/rate_app249',{m:'POST',body:{p_id:a.id,p_device:DEV,p_stars:s}});a.rating=+j.rating;a.ratings=j.ratings;
       const r=mine();r[id]=s;localStorage.setItem('r249',JSON.stringify(r));render();open(id);toast('شكراً، تم حفظ تقييمك')}catch(err){toast('تعذّر حفظ التقييم')}};
@@ -234,6 +240,7 @@ const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('تم النسخ')
 function iconBlob(f){return new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,192,192);c.toBlob(res,'image/webp',.9)};i.src=URL.createObjectURL(f)})}
 async function upload(path,blob,type){await sb('/storage/v1/object/store249/'+path,{m:'POST',raw:1,body:blob,hdr:{'x-upsert':'true','Content-Type':type}});return `${SB}/storage/v1/object/public/store249/${path}`}
 async function refresh(){APPS=await loadApps();ADM.data=APPS.map(a=>({...a}));applyStore();render()}
+const emsg=e=>/Bucket not found/i.test(e.message)?'مخزن الملفات غير موجود. شغّل supabase-update.sql':/kind/i.test(e.message)?'شغّل ملف supabase-update.sql في Supabase':e.message;
 const needLogin=()=>{if(SES)return false;ADM.tab='gh';admRender();msg('سجّل الدخول أولاً');return true};
 
 function admRender(){
@@ -261,28 +268,31 @@ function admRender(){
   else if(ADM.edit){
     const a=ADM.edit;
     B.innerHTML=`<div class="card"><h4>${a.id?'تعديل: '+a.name:'إضافة تطبيق أو لعبة'}</h4>${fld('name','الاسم',a.name||'')}
+    <label class="f">نوع المحتوى<select id="f_kind"><option value="android" ${(a.kind||'android')==='android'?'selected':''}>تطبيق أو لعبة أندرويد (APK)</option><option value="html" ${a.kind==='html'?'selected':''}>لعبة HTML (ملف واحد)</option><option value="web" ${a.kind==='web'?'selected':''}>لعبة متصفح (رابط)</option></select></label>
     <label class="f">الوصف<textarea id="f_desc">${a.desc||''}</textarea></label>
     <div class="two"><label class="f">التصنيف<select id="f_cat"><option ${a.cat==='تطبيقات'?'selected':''}>تطبيقات</option><option ${a.cat==='ألعاب'?'selected':''}>ألعاب</option></select></label>${fld('version','الإصدار',a.version||'1.0.0')}</div>
     <div class="two">${fld('downloads','عدد التحميلات',a.downloads||0,'number','min="0"')}${fld('size','الحجم (يُحسب عند الرفع)',a.size||'')}</div>
     <label class="f">أيقونة التطبيق (صورة)<input id="f_icon" type="file" accept="image/*"></label>
-    <label class="f">ملف APK (حتى 50MB)<input id="f_apk" type="file" accept=".apk,.xapk,.zip"></label>
-    ${fld('apkurl','أو رابط تحميل خارجي (للملفات الأكبر)',a.apk&&!a.apk.includes(SB)?a.apk:'','url','dir="ltr"')}
+    <div id="fileBox"><label class="f"><span id="fileLbl"></span><input id="f_apk" type="file"></label></div>
+    ${fld('apkurl','رابط خارجي (لعبة متصفح أو ملف كبير)',a.apk&&!a.apk.includes(SB)?a.apk:'','url','dir="ltr"')}
     <p class="hint">${a.apk?'يوجد ملف حالي. اتركه فارغاً للإبقاء عليه.':''} التقييم يحسبه المتجر من تقييمات الزوار.</p>
     <div class="acts"><button class="btn" id="apSave">حفظ ونشر</button><button class="btn g" id="apBack">رجوع</button></div></div>`;
+    const sync=()=>{const k=$('#f_kind').value;$('#fileBox').hidden=k==='web';$('#f_apk').accept=k==='html'?'.html,.htm':'.apk,.xapk';$('#fileLbl').textContent=k==='html'?'ملف اللعبة (HTML واحد)':'ملف APK (حتى 50MB)'};
+    $('#f_kind').onchange=sync;sync();
     B.onclick=async e=>{
       if(e.target.id==='apBack'){ADM.edit=null;return admRender()}
       if(e.target.id!=='apSave'||needLogin())return;
       const g=i=>$('#f_'+i).value.trim();if(!g('name'))return msg('اكتب اسم التطبيق');
-      const id=a.id||crypto.randomUUID(),row={id,name:g('name'),description:$('#f_desc').value.trim(),category:g('cat'),version:g('version'),size:g('size'),downloads:+g('downloads')||0,icon_url:a.icon||null,apk_url:a.apk||null};
+      const id=a.id||crypto.randomUUID(),row={id,name:g('name'),description:$('#f_desc').value.trim(),category:g('cat'),version:g('version'),size:g('size'),downloads:+g('downloads')||0,kind:g('kind'),icon_url:a.icon||null,apk_url:a.apk||null};
       e.target.disabled=true;
       try{
         const ic=$('#f_icon').files[0],ap=$('#f_apk').files[0];
         if(ic){msg('جارٍ رفع الأيقونة...');row.icon_url=(await upload(`icons/${id}.webp`,await iconBlob(ic),'image/webp'))+'?v='+Date.now()}
-        if(ap){msg('جارٍ رفع الملف... قد يأخذ دقيقة');row.apk_url=await upload(`files/${id}.apk`,ap,'application/vnd.android.package-archive');if(!row.size)row.size=Math.max(1,Math.round(ap.size/1048576))+' MB'}
+        if(ap){const k=g('kind'),h=k==='html';if(!new RegExp(h?'\\.html?$':'\\.(apk|xapk)$','i').test(ap.name))throw new Error(h?'اختر ملف بامتداد html':'اختر ملف بامتداد apk');msg('جارٍ رفع الملف... قد يأخذ دقيقة');row.apk_url=await upload(`files/${id}.${h?'html':'apk'}`,ap,h?'text/html':'application/vnd.android.package-archive');if(!row.size&&!h)row.size=Math.max(1,Math.round(ap.size/1048576))+' MB'}
         else if(g('apkurl'))row.apk_url=g('apkurl');
         msg('جارٍ النشر...');await sb('/rest/v1/apps249',{m:'POST',body:row,hdr:{Prefer:'resolution=merge-duplicates'}});
         await refresh();ADM.edit=null;admRender();msg('تم الحفظ ✓ ظهر في المتجر فوراً')
-      }catch(err){e.target.disabled=false;msg('تعذّر الحفظ: '+err.message)}};
+      }catch(err){e.target.disabled=false;msg('تعذّر الحفظ: '+emsg(err))}};
   }
   else{
     B.innerHTML=`<div class="acts" style="margin:8px 0"><button class="btn" id="apNew">+ إضافة تطبيق أو لعبة</button></div>
@@ -300,6 +310,14 @@ let ipr;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ipr=e;$('#
 $('#pwa').onclick=async()=>{if(!ipr)return;ipr.prompt();await ipr.userChoice;ipr=null;$('#pwa').hidden=true};
 addEventListener('appinstalled',()=>{$('#pwa').hidden=true});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+async function playGame(a){
+  const f=$('#gf');f.src='about:blank';f.removeAttribute('srcdoc');
+  f.setAttribute('sandbox','allow-scripts allow-pointer-lock allow-fullscreen allow-forms allow-modals allow-popups'+(a.kind==='web'?' allow-same-origin':''));
+  $('#gt').textContent=a.name;$('#gn').hidden=a.kind==='html';$('#gn').onclick=()=>window.open(a.apk,'_blank');$('#game').classList.add('on');
+  try{if(a.kind==='html'){const r=await fetch(a.apk);if(!r.ok)throw 0;f.srcdoc=await r.text()}else f.src=a.apk}catch(e){toast('تعذّر تحميل اللعبة')}
+}
+$('#gx').onclick=()=>{$('#game').classList.remove('on');const f=$('#gf');f.removeAttribute('srcdoc');f.src='about:blank'};
 
 const t0=Date.now();
 loadApps().then(d=>{APPS=d;applyStore();render()}).catch(()=>{$('#list').innerHTML='<div class="empty">تعذّر تحميل التطبيقات. تأكد من الاتصال وحاول مرة أخرى.</div>'});
