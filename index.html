@@ -173,6 +173,7 @@ const DEV=localStorage.getItem('d249')||(()=>{const d=crypto.randomUUID?crypto.r
 function setSes(j){SES=j?{access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000}:null;SES?localStorage.setItem('sb249',JSON.stringify(SES)):localStorage.removeItem('sb249')}
 async function sb(path,o={}){
   if(SES&&Date.now()>SES.exp&&!path.includes('/auth/')){try{const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SES.refresh_token})});if(!r.ok)throw 0;setSes(await r.json())}catch(e){setSes(null)}}
+  if(!SES&&o.m&&o.m!=='GET'&&(path.startsWith('/storage/')||(path.startsWith('/rest/')&&!path.includes('/rpc/'))))throw new Error('انتهت جلسة الدخول. سجّل الدخول من جديد');
   const h={apikey:KEY,...(o.hdr||{})};if(SES&&!path.includes('/auth/'))h.Authorization='Bearer '+SES.access_token;
   if(o.body&&!o.raw)h['Content-Type']='application/json';
   const r=await fetch(SB+path,{method:o.m||'GET',headers:h,body:o.raw?o.body:o.body&&JSON.stringify(o.body)});
@@ -240,7 +241,7 @@ const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('تم النسخ')
 function iconBlob(f){return new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,192,192);c.toBlob(res,'image/webp',.9)};i.src=URL.createObjectURL(f)})}
 async function upload(path,blob,type){await sb('/storage/v1/object/store249/'+path,{m:'POST',raw:1,body:blob,hdr:{'x-upsert':'true','Content-Type':type}});return `${SB}/storage/v1/object/public/store249/${path}`}
 async function refresh(){APPS=await loadApps();ADM.data=APPS.map(a=>({...a}));applyStore();render()}
-const emsg=e=>/Bucket not found/i.test(e.message)?'مخزن الملفات غير موجود. شغّل supabase-update.sql':/kind/i.test(e.message)?'شغّل ملف supabase-update.sql في Supabase':e.message;
+const emsg=e=>/row-level security/i.test(e.message)?'ما عندك صلاحية الحفظ. سجّل الخروج ثم الدخول من جديد، وإن استمر شغّل supabase-full.sql':/Bucket not found/i.test(e.message)?'مخزن الملفات غير موجود. شغّل supabase-update.sql':/kind/i.test(e.message)?'شغّل ملف supabase-update.sql في Supabase':e.message;
 const needLogin=()=>{if(SES)return false;ADM.tab='gh';admRender();msg('سجّل الدخول أولاً');return true};
 
 function admRender(){
